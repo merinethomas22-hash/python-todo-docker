@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      background-color: #f0f2f5;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+    }
+    .task-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .task-text {
+      font-size: 16px;
+      color: #333;
+    }
+    .task-text.done {
+      text-decoration: line-through;
+      color: #aaa;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-complete {
+      background-color: #2196F3;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-complete:hover {
+      background-color: #1976D2;
+    }
+    .btn-delete {
+      background-color: #f44336;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+    .btn-delete:hover {
+      background-color: #d32f2f;
+    }
+    .empty {
+      text-align: center;
+      color: #aaa;
+      margin-top: 30px;
+      font-size: 16px;
+    }
+    .count {
+      text-align: center;
+      color: #666;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📝 My Todo List</h1>
+
+  <form action="/add" method="post">
+    <div class="input-area">
+      <input type="text" name="task" placeholder="Enter a new task..." required/>
+      <button type="submit">Add Task</button>
+    </div>
+  </form>
+
+  <p class="count">Total Tasks: {{ tasks|length }}</p>
+
+  {% if tasks %}
+    <ul class="task-list">
+      {% for i, task in enumerate(tasks) %}
+        <li class="task-item">
+          <span class="task-text {{ 'done' if task.done else '' }}">
+            {{ task.text }}
+          </span>
+          <div class="actions">
+            <a href="/complete/{{ i }}">
+              <button class="btn-complete">
+                {{ '↩ Undo' if task.done else '✅ Done' }}
+              </button>
+            </a>
+            <a href="/delete/{{ i }}">
+              <button class="btn-delete">🗑 Delete</button>
+            </a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">No tasks yet! Add one above ☝️</p>
+  {% endif %}
+
+</body>
+</html>
